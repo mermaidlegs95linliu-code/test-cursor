@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Design System — Material 3 + Custom</title>
+
+    <!-- Material Symbols for icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+
+    <!-- Tokens and base styles -->
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/main.css" />
+
+    <!-- Material 3 Web Components -->
+    <script type="module" src="./scripts/material.js"></script>
+    <script type="module" src="./scripts/main.js" defer></script>
+  </head>
+  <body>
+    <md-standard-top-app-bar class="app-bar">
+      <div slot="title">Design System</div>
+      <md-icon-button id="themeToggleBtn" aria-label="Toggle theme" slot="actionItems">
+        <md-icon class="material-symbols-outlined">dark_mode</md-icon>
+      </md-icon-button>
+      <md-icon-button id="menuBtn" aria-label="Menu" slot="navigationIcon">
+        <md-icon class="material-symbols-outlined">menu</md-icon>
+      </md-icon-button>
+    </md-standard-top-app-bar>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav>
+          <ul>
+            <li><a href="#foundations">Foundations</a></li>
+            <li><a href="#components">Material Components</a></li>
+            <li><a href="#custom">Custom Components</a></li>
+            <li><a href="#patterns">Patterns</a></li>
+          </ul>
+        </nav>
+
+        <div class="theme-controls">
+          <h3>Theming</h3>
+          <label class="control-row">
+            <span>Dark theme</span>
+            <md-switch id="themeSwitch" icons></md-switch>
+          </label>
+          <label class="control-row">
+            <span>Primary color</span>
+            <input id="primaryColorInput" type="color" value="#6750A4" />
+          </label>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section id="foundations">
+          <h2>Foundations</h2>
+          <div class="grid">
+            <div class="card">
+              <h3>Color</h3>
+              <div class="swatches">
+                <div class="swatch" style="--swatch: var(--md-sys-color-primary);">primary</div>
+                <div class="swatch" style="--swatch: var(--md-sys-color-secondary);">secondary</div>
+                <div class="swatch" style="--swatch: var(--md-sys-color-tertiary);">tertiary</div>
+                <div class="swatch" style="--swatch: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); border: 1px solid var(--md-sys-color-outline);">surface</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Typography</h3>
+              <p class="typ-display-large">Display Large</p>
+              <p class="typ-headline-medium">Headline Medium</p>
+              <p class="typ-title-medium">Title Medium</p>
+              <p class="typ-body-medium">Body Medium</p>
+              <p class="typ-label-small">Label Small</p>
+            </div>
+
+            <div class="card">
+              <h3>Spacing</h3>
+              <div class="spacing-row">
+                <div class="space" style="--size: var(--ds-space-1)">1</div>
+                <div class="space" style="--size: var(--ds-space-2)">2</div>
+                <div class="space" style="--size: var(--ds-space-3)">3</div>
+                <div class="space" style="--size: var(--ds-space-4)">4</div>
+                <div class="space" style="--size: var(--ds-space-5)">5</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="components">
+          <h2>Material Components</h2>
+
+          <div class="card">
+            <h3>Buttons</h3>
+            <div class="row">
+              <md-filled-button>Primary</md-filled-button>
+              <md-tonal-button>Tonal</md-tonal-button>
+              <md-outlined-button>Outlined</md-outlined-button>
+              <md-text-button>Text</md-text-button>
+              <md-filled-tonal-icon-button aria-label="favorite">
+                <md-icon class="material-symbols-outlined">favorite</md-icon>
+              </md-filled-tonal-icon-button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Inputs</h3>
+            <div class="row wrap">
+              <md-filled-text-field label="Name"></md-filled-text-field>
+              <md-outlined-text-field label="Email" type="email"></md-outlined-text-field>
+              <md-outlined-select label="Role">
+                <md-select-option selected value="admin">Admin</md-select-option>
+                <md-select-option value="editor">Editor</md-select-option>
+                <md-select-option value="viewer">Viewer</md-select-option>
+              </md-outlined-select>
+              <label class="control-row">
+                <span>Notifications</span>
+                <md-switch icons></md-switch>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Tabs & Cards</h3>
+            <md-tabs>
+              <md-primary-tab id="tab-1" aria-controls="panel-1" active>Overview</md-primary-tab>
+              <md-primary-tab id="tab-2" aria-controls="panel-2">Details</md-primary-tab>
+              <md-primary-tab id="tab-3" aria-controls="panel-3">Stats</md-primary-tab>
+            </md-tabs>
+            <div class="tab-panels">
+              <div id="panel-1" role="tabpanel" aria-labelledby="tab-1" class="panel active">
+                <md-outlined-card>
+                  <div class="card-content">
+                    Overview content in a card.
+                  </div>
+                </md-outlined-card>
+              </div>
+              <div id="panel-2" role="tabpanel" aria-labelledby="tab-2" class="panel">
+                <md-outlined-card>
+                  <div class="card-content">
+                    Detailed content goes here.
+                  </div>
+                </md-outlined-card>
+              </div>
+              <div id="panel-3" role="tabpanel" aria-labelledby="tab-3" class="panel">
+                <md-outlined-card>
+                  <div class="card-content">
+                    Stats and metrics.
+                  </div>
+                </md-outlined-card>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="custom">
+          <h2>Custom Components</h2>
+          <div class="card">
+            <h3>Tag</h3>
+            <div class="row wrap">
+              <span class="ds-tag">New</span>
+              <span class="ds-tag ds-tag--tonal">Beta</span>
+              <span class="ds-tag ds-tag--outline">Deprecated</span>
+            </div>
+            <p class="muted">Built with design tokens to match Material 3 color, radius, and typography.</p>
+          </div>
+
+          <div class="card">
+            <h3>Empty State</h3>
+            <div class="empty-state">
+              <md-icon class="material-symbols-outlined">inbox</md-icon>
+              <h4>No items yet</h4>
+              <p>Add your first item to get started.</p>
+              <md-filled-button>Add item</md-filled-button>
+            </div>
+          </div>
+        </section>
+
+        <section id="patterns">
+          <h2>Patterns</h2>
+          <div class="card">
+            <h3>Settings Form</h3>
+            <form class="settings-form">
+              <md-outlined-text-field label="Workspace name" value="Acme Design"></md-outlined-text-field>
+              <md-outlined-text-field label="Owner email" type="email" value="owner@example.com"></md-outlined-text-field>
+              <label class="control-row">
+                <span>Enable advanced features</span>
+                <md-switch icons></md-switch>
+              </label>
+              <div class="row">
+                <md-text-button type="reset">Cancel</md-text-button>
+                <md-filled-button type="submit">Save changes</md-filled-button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+  </html>
+

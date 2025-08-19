@@ -1,0 +1,113 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--typ-font-family);
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+}
+
+.app-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--md-sys-color-outline);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: calc(100% - 64px);
+}
+
+.sidebar {
+  padding: var(--ds-space-5) var(--ds-space-4);
+  border-right: 1px solid var(--md-sys-color-outline);
+  background: var(--md-sys-color-surface-container);
+}
+
+.sidebar nav ul { list-style: none; margin: 0 0 var(--ds-space-5); padding: 0; }
+.sidebar nav a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: var(--ds-radius-sm);
+  color: inherit;
+  text-decoration: none;
+}
+.sidebar nav a:hover { background: color-mix(in oklab, var(--md-sys-color-primary) 12%, transparent); }
+
+.theme-controls { display: grid; gap: var(--ds-space-3); }
+.control-row { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-3); }
+
+.content { padding: var(--ds-space-5); }
+.content section { margin-bottom: var(--ds-space-6); }
+.content h2 { margin: 0 0 var(--ds-space-4); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--ds-space-4);
+}
+
+.card {
+  background: var(--md-sys-color-surface);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--ds-radius-md);
+  padding: var(--ds-space-4);
+}
+
+.row { display: flex; gap: var(--ds-space-3); align-items: center; }
+.row.wrap { flex-wrap: wrap; }
+
+.muted { color: color-mix(in oklab, var(--md-sys-color-on-surface) 60%, transparent); }
+
+.swatches { display: flex; gap: var(--ds-space-3); }
+.swatch {
+  width: 88px; height: 56px; border-radius: var(--ds-radius-sm);
+  background: var(--swatch);
+  display: grid; place-items: center; color: white;
+  text-transform: capitalize; font-size: 12px;
+}
+
+.spacing-row { display: flex; align-items: flex-end; gap: var(--ds-space-3); }
+.space { width: 36px; height: var(--size); background: var(--md-sys-color-primary); border-radius: 6px; color: white; display: grid; place-items: center; font-size: 12px; }
+
+.typ-display-large { font-size: var(--typ-display-large-size); font-weight: var(--typ-weight-regular); margin: 0 0 8px; }
+.typ-headline-medium { font-size: var(--typ-headline-medium-size); font-weight: var(--typ-weight-regular); margin: 0 0 8px; }
+.typ-title-medium { font-size: var(--typ-title-medium-size); font-weight: var(--typ-weight-medium); margin: 0 0 8px; }
+.typ-body-medium { font-size: var(--typ-body-medium-size); font-weight: var(--typ-weight-regular); margin: 0 0 8px; }
+.typ-label-small { font-size: var(--typ-label-small-size); font-weight: var(--typ-weight-medium); text-transform: uppercase; letter-spacing: .5px; }
+
+.tab-panels { margin-top: var(--ds-space-3); }
+.panel { display: none; }
+.panel.active { display: block; }
+.card-content { padding: var(--ds-space-3); }
+
+.ds-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary);
+  font-size: 12px; font-weight: var(--typ-weight-medium);
+}
+.ds-tag--tonal {
+  background: color-mix(in oklab, var(--md-sys-color-primary) 18%, var(--md-sys-color-surface));
+  color: var(--md-sys-color-on-surface);
+}
+.ds-tag--outline {
+  background: transparent; color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline);
+}
+
+.empty-state { text-align: center; padding: var(--ds-space-5); }
+.empty-state md-icon { font-size: 48px; display: block; margin: 0 auto var(--ds-space-3); color: var(--md-sys-color-primary); }
+.empty-state h4 { margin: 0 0 var(--ds-space-2); }
+.empty-state p { margin: 0 0 var(--ds-space-3); }
+
+.settings-form { display: grid; gap: var(--ds-space-3); max-width: 560px; }
+
+@media (max-width: 880px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: fixed; inset: 64px 0 auto 0; width: 100%; transform: translateY(-120%); transition: transform .2s ease; }
+  .sidebar.open { transform: translateY(0); }
+}
+
